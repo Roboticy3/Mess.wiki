@@ -85,4 +85,18 @@ r #relocate stage 4, move piece relative to its new position
 
 ## Piece Builtin variables
 
+key 0 #if key is 1, the piece will be treated like a king and can be checkmated, if key is 2, the piece will be treated like a king that must be captured to win the game.
+
+moves 0 #moves keeps track of the number of moves a piece has made
+
+fx 0
+fy 0 #the forward direction of the piece as two integers
+
+scale_mode 0
+rotate_mode 0
+translate_mode 0 #these properties determine how much the piece will respect the board's requests for mocign it around in space. set any to 2 and that transformation will not be applied to the piece's model as it move.
+#scale_mode 1 will make the piece scale dynamically depending on the size and shape of its square in future versions.
+
+scale 1.0/3.0 #scale multiplier for the piece model
+
 Again, everything in the piece phase is unfinished and likely subject to change
