@@ -6,7 +6,7 @@ mesh.obj
 
 variable 0 #initializes a var "variable" with value of zero, only floats are supported right now
 
-##Board Stages and Builtin Variables
+## Board Stages and Builtin Variables
 
 b #stage 1, define the shape of the board as an array of 2D rectangles called bounds (see code in Bound.gd)
 
