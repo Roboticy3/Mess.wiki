@@ -1,4 +1,8 @@
-## Boards, files named b_name.txt
+## General tips
+     Boards and Pieces are typically named b_name.txt and p_name.txt, and they define the various behaviors of a game.
+
+## Boards Stages and Builtin Variables
+     Board files define how the board will look and how pieces will be laid out and traverse across it.
 
 board_name #stage -1, metadata phase for naming board and referencing mesh path
 
@@ -52,7 +56,7 @@ scale 1 #default 1, scale multiplier of the board
 piece_scale 0.2 #default 0.2, scale multiplier of pieces on the board
 
 ## Piece Stages and Builtin Variables
-	Pieces have files that determine how they move.
+	Pieces have files that determine how they move and look.
 	Everything in the piece phases are unfinished in some way or another, and everything here is subject to change.
 	Every vector mentioned here really denotes a position relative to the piece's position and forward direction's rotation from the default of 0 1
 
@@ -78,5 +82,7 @@ c #create stage 3, create pieces relative to the new position
 r #relocate stage 4, move piece relative to its new position
 
 -movex -movey #movex and movey are builtin variables for the last move of the piece, this instruction will form a sort of "laser chess" behaviour, where the piece will move back to its starting position after taking whatever was there
+
+## Piece Builtin variables
 
 Again, everything in the piece phase is unfinished and likely subject to change
