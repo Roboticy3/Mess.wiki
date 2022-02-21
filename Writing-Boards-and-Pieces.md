@@ -45,8 +45,38 @@ b.txt
 
 #look at b_default for an example of a functional board
 
-Board builtin variables
+## Board builtin variables
 	Board variables can only be updated in stage -1, but pieces in future builds may be able to access and update board variables
 
 scale 1 #default 1, scale multiplier of the board
 piece_scale 0.2 #default 0.2, scale multiplier of pieces on the board
+
+## Piece Stages and Builtin Variables
+	Pieces have files that determine how they move.
+	Everything in the piece phases are unfinished in some way or another, and everything here is subject to change.
+	Every vector mentioned here really denotes a position relative to the piece's position and forward direction's rotation from the default of 0 1
+
+name
+
+mesh path
+
+distance_travelled 0 #same deal as board more or less in the metadata phase
+
+m #marking stage 1, this phase will return an array of available squares to move to in later build, automatically considering blocking and out-of-bounds and stuff
+
+?1 1 1 1 #pieces can check positions relative to themselves to see if they are a capturable tile using the syntax here. This represents something like a pawn checking its left diagonal for a possible capture
+
+0 1 distance_travelled +1 #later builds will support this sort of variable updating behaviour, where distance travelled will be updated if the user selects the adjacent mark
+
+t #taking stage 2, pieces automatically capture anything in the position they move to, but extra takes can be added relative to the piece's new position
+
+0 -1 #this will try to capture the square behind the piece's new position
+
+c #create stage 3, create pieces relative to the new position
+?distance_travelled >= 7 4 0 0 #properties on pieces or boards can be cheched as if they were any other float, the three numbers here are the type of piece to be created (4 on a default board is queen) and its location (0 0 will overwrite this piece on the board) This system effectively enables promotion
+
+r #relocate stage 4, move piece relative to its new position
+
+-movex -movey #movex and movey are builtin variables for the last move of the piece, this instruction will form a sort of "laser chess" behaviour, where the piece will move back to its starting position after taking whatever was there
+
+Again, everything in the piece phase is unfinished and likely subject to change
