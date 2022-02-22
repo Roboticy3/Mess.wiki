@@ -1,8 +1,9 @@
 ## General tips
 Boards and Pieces are typically named b_name.txt and p_name.txt, and they define the various behaviors of a game.
 
-## Boards Stages and Builtin Variables
+## Similarities Between Boards and Pieces
 Board files define how the board will look and how pieces will be laid out and traverse across it.
+Piece files define how a piece will look and how it will behave
 
 board_name #stage -1, metadata phase for naming board and referencing mesh path
 
