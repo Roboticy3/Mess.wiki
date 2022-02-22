@@ -49,69 +49,82 @@ The maximum and minimum corners of the board are mapped between (0, 0) and (1, 1
 
 `b.txt`
 
-`.
-`
-`.
-`
-.
-#define an array of piece types to call from with an integer when placing a piece
+`...`
 
-0 0 0 1 #4 integers to create piece, the first calls the team from the team array (so zero is the white team created earlier)
-0 1 2 5 #the second number picks the piece type, this one will load its behaviors from b.txt
-0 0 6 2 1 #the third and fourth numbers are the piece's position on the board and optional fifth number toggles "symmetry" which will copy the piece, increase its team index by 1 (modulo team count), and rotate it 180 degrees around the center of the board, here that implicitly creates the instruction 1 0 8 13
-1 0 6 3 #symmetry will still be executed for this piece, but not the next one, which toggles it off
-1 0 0 0 0
+`#define an array of piece types to call from with an integer when placing a piece`
 
-#look at b_default for an example of a functional board
+`0 0 0 1 #4 integers to create piece, the first calls the team from the team array (so zero is the white team created earlier)`
+
+`0 1 2 5 #the second number picks the piece type, this one will load its behaviors from b.txt`
+
+`0 0 6 2 1 #the third and fourth numbers are the piece's position on the board and optional fifth number toggles "symmetry" which will copy the piece,`
+
+`#increase its team index by 1 (modulo team count), and rotate it 180 degrees around the center of the board, here that implicitly creates the instruction 1 0 8 13`
+
+`1 0 6 3 #symmetry will still be executed for this piece, but not the next one, which toggles it off`
+
+`1 0 0 0 0`
+
+Look at b_default.txt for an example of a functioning board.
 
 ## Board builtin variables
 Board variables can only be updated in stage -1, but pieces in future builds may be able to access and update board variables
 
-scale 1 #default 1, scale multiplier of the board
-piece_scale 0.2 #default 0.2, scale multiplier of pieces on the board
+`scale 1 #default 1, scale multiplier of the board`
+
+`piece_scale 0.2 #default 0.2, scale multiplier of pieces on the board`
 
 ## Piece Stages and Builtin Variables
 Pieces have files that determine how they move and look.
 Everything in the piece phases are unfinished in some way or another, and everything here is subject to change.
 Every vector mentioned here really denotes a position relative to the piece's position and forward direction's rotation from the default of 0 1
 
-name
+`m #marking stage 1, this phase will return an array of available squares to move to in later build, automatically considering blocking and out-of-bounds and stuff`
 
-mesh path
+`?1 1 1 1 #pieces can check positions relative to themselves to see if they are a capturable tile using the syntax here.` 
+`#This represents something like a pawn checking its left diagonal for a possible capture`
 
-distance_travelled 0 #same deal as board more or less in the metadata phase
+`0 1 distance_travelled 1 #later builds will support this sort of variable updating behaviour,`
+#`distance travelled will be incremented if the user selects the adjacent mark`
 
-m #marking stage 1, this phase will return an array of available squares to move to in later build, automatically considering blocking and out-of-bounds and stuff
+`t #taking stage 2, pieces automatically capture anything in the position they move to, but extra takes can be added relative to the piece's new position`
 
-?1 1 1 1 #pieces can check positions relative to themselves to see if they are a capturable tile using the syntax here. This represents something like a pawn checking its left diagonal for a possible capture
+`0 -1 #this will try to capture the square behind the piece's new position`
 
-0 1 distance_travelled +1 #later builds will support this sort of variable updating behaviour, where distance travelled will be updated if the user selects the adjacent mark
+`c #create stage 3, create pieces relative to the new position`
 
-t #taking stage 2, pieces automatically capture anything in the position they move to, but extra takes can be added relative to the piece's new position
+`?distance_travelled >= 7 4 0 0 #properties on pieces or boards can be cheched as if they were any other float,`
+`#the three numbers here are the type of piece to be created (4 on a default board is queen) and its location (0 0 will overwrite this piece on the board)`
+`#This system will effectively enable mechanics like promotion`
 
-0 -1 #this will try to capture the square behind the piece's new position
+`r #relocate stage 4, move piece relative to its new position`
 
-c #create stage 3, create pieces relative to the new position
-?distance_travelled >= 7 4 0 0 #properties on pieces or boards can be cheched as if they were any other float, the three numbers here are the type of piece to be created (4 on a default board is queen) and its location (0 0 will overwrite this piece on the board) This system effectively enables promotion
-
-r #relocate stage 4, move piece relative to its new position
-
--movex -movey #movex and movey are builtin variables for the last move of the piece, this instruction will form a sort of "laser chess" behaviour, where the piece will move back to its starting position after taking whatever was there
+`-movex -movey #movex and movey are builtin variables for the last move of the piece,` 
+`#this instruction will form a sort of "laser chess" behaviour, where the piece will move back to its starting position after taking whatever was there`
 
 ## Piece Builtin variables
 
-key 0 #if key is 1, the piece will be treated like a king and can be checkmated, if key is 2, the piece will be treated like a king that must be captured to win the game.
+`key 0 #if key is 1, the piece will be treated like a king and can be checkmated,` 
+`#if key is 2, the piece will be treated like a king that must be captured to win the game.`
 
-moves 0 #moves keeps track of the number of moves a piece has made
+`moves 0 #moves keeps track of the number of moves a piece has made`
 
-fx 0
-fy 0 #the forward direction of the piece as two integers
+`fx 0`
 
-scale_mode 0
-rotate_mode 0
-translate_mode 0 #these properties determine how much the piece will respect the board's requests for mocign it around in space. set any to 2 and that transformation will not be applied to the piece's model as it move.
-#scale_mode 1 will make the piece scale dynamically depending on the size and shape of its square in future versions.
+`fy 0 #the forward direction of the piece as two integers`
 
-scale 1.0/3.0 #scale multiplier for the piece model
+`#these properties determine how much the piece will respect the board's requests for transforming it around in space.`
+ 
+`#set any to 2 and that transformation will not be applied to the piece's model as it move.`
+
+`scale_mode 0`
+
+`rotate_mode 0`
+
+`translate_mode 0` 
+
+`#scale_mode 1 will make the piece scale dynamically depending on the size and shape of its square in future versions.`
+
+`scale 1.0/3.0 #scale multiplier for the piece model`
 
 Again, everything in the piece phase is unfinished and likely subject to change
