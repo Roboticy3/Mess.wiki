@@ -7,11 +7,11 @@ Boards and Pieces are typically named b_name.txt and p_name.txt, and they define
  - A `#` character will stop a line from being read any further, and prompt a skip to the next line.
  - Files are separated out into "stages" starting from -1 and changed with lines consisting of single character commands (e.g. `b` or `g`)
 
-```board_name #stage -1 is a metadata phase for naming board and referencing mesh path
+    board_name #stage -1 is a metadata phase for naming board and referencing mesh path
 
-mesh.obj
+    mesh.obj
 
-variable 0 #initializes a var "variable" with value of zero, only floats are supported right now```
+    variable 0 #initializes a var "variable" with value of zero, only floats are supported right now
 
 ## Board Stages and Builtin Variables
 
