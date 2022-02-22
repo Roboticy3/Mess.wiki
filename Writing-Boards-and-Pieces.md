@@ -19,24 +19,26 @@ Boards and Pieces are typically named b_name.txt and p_name.txt, and they define
 
 `0 0 7 7 #values are inputted as floats and interpreted depending on the stage, these 4 create a bound between 0 0 and 7 7`
 
-`?1 < 2 ?3 > 2.1+0.1 8 0 7 15 #conditionals can precede a statement and stop the statement from being evaluated if they evaluate to false.` 
+`?1 < 2 ?3 > 2.1+0.1 8 0 7 15 #conditionals can precede a statement and stop the statement from being evaluated if they evaluate to false` 
 
 `#Stacking conditionals like above is equivalent to an AND statement`
 
 `#algebraic expressions with no spaces can also be evaluated`
 
-?2%2 <= 0 8 0 15 7
+`?2%2 <= 0 8 0 15 7`
 
-#the maximum and minimum corners of the board are mapped to (0, 0) and (1, 1) in the uvs of the imported mesh, and together determine the shape and appearance of the board
+The maximum and minimum corners of the board are mapped between (0, 0) and (1, 1) in the uvs of the imported mesh, determining how the checkerboard texture is laid out on the board. Just because a square is visible on the board does not mean it is in-bounds. 
 
-p #stage 2, UNFINISHED, is supposed to make portals from one set of squares to another set of squares that any piece (including pieces with non-continuous movement like knights) can travel through. This allows for functional boards on cubes or any object than cannot be smoothly unwrapped without compromising appearance
+`p #stage 2, UNFINISHED, is supposed to make portals from one set of squares to another from two bounds and a change in direction`
+`This this will allow for functional boards on cubes or any object than cannot be smoothly unwrapped without compromising appearance`
 
-t #stage 3, define the teams on the board with three floats for RGB color, two integers for their Vector2 forward direction on the board, and one integer param for friendly fire, setting to 1 will enable pieces to capture each other and 2 will make the team unplayable
+`t #stage 3, define the teams on the board with three floats for RGB color, two integers for their Vector2 forward direction on the board,`
+`#and one integer param for friendly fire, setting to 1 will enable pieces to capture each other and 2 will make the team unplayable`
 
-1 1 1 0 1 0 #create white team facing up with no friendly fire
-#white and black teams are created implicitly if the team phase is skipped
+`1 1 1 0 1 0 #create white team facing up with no friendly fire`
+`#white and black teams are created implicitly if the team phase is skipped`
 
-0.5 0.2 0.7 1 -1 1 #let your imagination run wild
+`0.5 0.2 0.7 1 -1 1 #let your imagination run wild`
 
 g #stage 4, define the piece types and how many of which will be laid out
 
