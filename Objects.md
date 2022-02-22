@@ -34,5 +34,5 @@ The Instruction object consists of a single line of text read from an instructio
 ### [Team](https://github.com/Roboticy3/Mess/tree/main/Objects/Team.gd)
 A team has a set of pieces belonging to it, a color, and properties for whether it has friendly fire, its forward direction, and an Array of Players which can interact with its pieces.
 
-### [Triangle]
+### [Triangle](https://github.com/Roboticy3/Mess/tree/main/Objects/Triangle.gd)
 A geometric class used for computing intersections and coordinates with triangles, similar to Bound.gd
