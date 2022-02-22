@@ -8,15 +8,21 @@ Boards and Pieces are typically named b_name.txt and p_name.txt, and they define
  - Files are separated out into "stages" starting from -1 and changed with lines consisting of single character commands (e.g. `b` or `g`)
 
 `board_name #stage -1 is a metadata phase for naming board and referencing mesh path`
-`mesh.obj`
-`variable 0 #initializes a var "variable" with value of zero, only floats are supported right now```
+
+`mesh.obj #reference the path to the mesh that the board/piece will use`
+
+`variable 0 #initializes a var "variable" with value of zero, only floats are supported right now`
 
 ## Board Stages and Builtin Variables
 
 `b #stage 1, define the shape of the board as an array of 2D rectangles called bounds (see code in Bound.gd)`
+
 `0 0 7 7 #values are inputted as floats and interpreted depending on the stage, these 4 create a bound between 0 0 and 7 7`
+
 `?1 < 2 ?3 > 2.1+0.1 8 0 7 15 #conditionals can precede a statement and stop the statement from being evaluated if they evaluate to false.` 
+
 `#Stacking conditionals like above is equivalent to an AND statement`
+
 `#algebraic expressions with no spaces can also be evaluated`
 
 ?2%2 <= 0 8 0 15 7
