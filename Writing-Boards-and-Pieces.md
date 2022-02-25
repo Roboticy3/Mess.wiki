@@ -2,6 +2,9 @@
 Boards and Pieces are typically named b_name.txt and p_name.txt, and they define the various behaviors of a game.
 Terms are always separated by spaces.
 
+Boards are kept in a folder along the lines of name/b_name.txt
+Pieces and meshes are kept in folders name/meshes/ and name/pieces
+
 ## Similarities Between Boards and Pieces
  - Board files define how the board will look and how pieces will be laid out and traverse across it.
  - Piece files define how a piece will look and how it will behave
