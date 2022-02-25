@@ -3,7 +3,7 @@ Boards and Pieces are typically named b_name.txt and p_name.txt, and they define
 Terms are always separated by spaces.
 
 Boards are kept in a folder along the lines of name/b_name.txt
-Pieces and meshes are kept in folders name/meshes/ and name/pieces
+Pieces and meshes are kept in folders name/meshes/ and name/pieces, not sure if these work yet because I've only been using pieces in default, which boards call with default/p_piecename.txt
 
 ## Similarities Between Boards and Pieces
  - Board files define how the board will look and how pieces will be laid out and traverse across it.
