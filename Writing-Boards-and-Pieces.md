@@ -1,5 +1,6 @@
 ## General tips
 Boards and Pieces are typically named b_name.txt and p_name.txt, and they define the various behaviors of a game.
+Terms are always separated by spaces.
 
 ## Similarities Between Boards and Pieces
  - Board files define how the board will look and how pieces will be laid out and traverse across it.
