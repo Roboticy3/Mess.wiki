@@ -7,7 +7,7 @@ Mess is not currently playable as I am working on utilities and infrastructure b
 This page will contain details on the Mess roadmap and docs on how to use it to make your own chess boards and pieces!
 
 ## Mess roadmap (in order)
- - Make better comments so the code isn't completely unreadable to other GitHub users
+ - Make better comments so the code isn't completely unreadable to other GitHub users (almost done!)
  - Make game comprehensible to look at
  - Rework Instruction.gd to be more modular to allow for greater versatility in the way players write custom pieces
  - Add step-wise marking and turns to make the game playable
