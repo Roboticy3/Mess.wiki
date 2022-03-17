@@ -88,6 +88,10 @@ Every vector mentioned here really denotes a position relative to the piece's po
 `?1 1 1 1 #pieces can check positions relative to themselves to see if they are a capturable tile using the syntax here.` 
 `#This represents something like a pawn checking its left diagonal for a possible capture`
 
+`?1 1 moves = 1 #checks the vector 1, 1 from this piece's position for a piece`
+`#if a piece is found, the property "moves" is used in the comparison. Unfortunately, this does not work outside of comparisons`
+`#an empty square will return zero`
+
 `0 1 distance_travelled 1 #later builds will support this sort of variable updating behaviour,`
 #`distance travelled will be incremented if the user selects the adjacent mark`
 
