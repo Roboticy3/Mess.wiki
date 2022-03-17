@@ -90,7 +90,7 @@ Every vector mentioned here really denotes a position relative to the piece's po
 
 `?1 1 moves = 1 #checks the vector 1, 1 from this piece's position for a piece`
 `#if a piece is found, the property "moves" is used in the comparison. Unfortunately, this does not work outside of comparisons`
-`#an empty square will return zero`
+`#either of these square-related checks will not return a vector if the square is empty`
 
 `0 1 distance_travelled 1 #later builds will support this sort of variable updating behaviour,`
 #`distance travelled will be incremented if the user selects the adjacent mark`
