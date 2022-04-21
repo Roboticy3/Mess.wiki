@@ -5,11 +5,12 @@ Terms are always separated by spaces.
 Boards are kept in a folder along the lines of name/b_name.txt
 Pieces and meshes are kept in folders name/meshes/ and name/pieces, not sure if these work yet because I've only been using pieces in default, which boards call with default/p_piecename.txt
 
-## Similarities Between Boards and Pieces
+## Similarities and Differences Between Boards and Pieces
  - Board files define how the board will look and how pieces will be laid out and traverse across it.
  - Piece files define how a piece will look and how it will behave
- - A `#` character will stop a line from being read any further, and prompt a skip to the next line.
- - Files are separated out into "stages" starting from -1 and changed with lines consisting of single character commands (e.g. `b` or `g`)
+ - A `#` character in both will stop a line from being read any further, and prompt a skip to the next line.
+ - Both are separated out into "stages" starting from -1 and changed with lines consisting of single character commands (e.g. `b` or `g`)
+ - Both have tables of variables which can be defined and updated in certain stages, both can do so in the first stage.
 
 `board_name #stage -1 is a metadata phase for naming board and referencing mesh path`
 
@@ -57,7 +58,7 @@ The maximum and minimum corners of the board are mapped between (0, 0) and (1, 1
 
 `#define an array of piece types to call from with an integer when placing a piece`
 
-`0 0 0 1 #4 integers to create piece, the first calls the team from the team array (so zero is the white team created earlier)`
+`0 0 0 1 #4-5 integers to create piece, the first calls the team from the team array (so zero is the white team created earlier)`
 
 `0 1 2 5 #the second number picks the piece type, this one will load its behaviors from b.txt`
 
@@ -80,8 +81,7 @@ Board variables can only be updated in stage -1, but pieces in future builds may
 
 ## Piece Stages and Builtin Variables
 Pieces have files that determine how they move and look.
-Everything in the piece phases are unfinished in some way or another, and everything here is subject to change.
-Every vector mentioned here really denotes a position relative to the piece's position and forward direction's rotation from the default of 0 1
+Every vector mentioned here really denotes a position relative to the piece's position and forward direction's rotation from the default of 0 1, so changing a piece's forward direction or position mid-game can change its behavior.
 
 `m #marking stage 1, this phase will return an array of available squares to move to in later build, automatically considering blocking and out-of-bounds and stuff`
 
@@ -89,12 +89,14 @@ Every vector mentioned here really denotes a position relative to the piece's po
 `#This represents something like a pawn checking its left diagonal for a possible capture`
 
 `?1 1 moves = 1 #checks the vector 1, 1 from this piece's position for a piece`
-`#if a piece is found, the property "moves" is used in the comparison. Unfortunately, this does not work outside of comparisons`
+`#if a piece is found, THEIR property "moves" is used in the comparison, not this piece's. Unfortunately, properties of other pieces cannot be called outside of conditionals at the current time`
+
 `#either of these square-related checks will not return a vector if the square is empty`
 
-`0 1 distance_travelled 1 #later builds will support this sort of variable updating behaviour,`
-#`distance travelled will be incremented if the user selects the adjacent mark`
+`0 1 distance_traveled 1 #adds the mark 0 1,`
+`#selecting this mark as the piece's move updates/creates its variable distance_traveled with the value 1.0,`
 
+`#The following phases are all WIP`
 `t #taking stage 2, pieces automatically capture anything in the position they move to, but extra takes can be added relative to the piece's new position`
 
 `0 -1 #this will try to capture the square behind the piece's new position`
@@ -115,11 +117,15 @@ Every vector mentioned here really denotes a position relative to the piece's po
 `key 0 #if key is 1, the piece will be treated like a king and can be checkmated,` 
 `#if key is 2, the piece will be treated like a king that must be captured to win the game.`
 
-`moves 0 #moves keeps track of the number of moves a piece has made`
+`moves 0 #moves keeps track of the number of moves a piece has made, updates automatically`
 
 `fx 0`
 
 `fy 0 #the forward direction of the piece as two integers`
+
+`px 0`
+
+`py 0 #the position of the piece on the board`
 
 `#these properties determine how much the piece will respect the board's requests for transforming it around in space.`
  
@@ -134,5 +140,3 @@ Every vector mentioned here really denotes a position relative to the piece's po
 `#scale_mode 1 will make the piece scale dynamically depending on the size and shape of its square in future versions.`
 
 `scale 1.0/3.0 #scale multiplier for the piece model`
-
-Again, everything in the piece phase is unfinished and likely subject to change
