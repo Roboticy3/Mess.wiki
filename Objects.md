@@ -17,6 +17,9 @@ A Bound is a 2d rectangle containing methods relevant to intersections with itse
 ### [Portal](https://github.com/Roboticy3/Mess/tree/main/Objects/Board/Portal.gd)
 An unfinished class that composes two Bound objects, the portal will teleport a piece's move and change its direction to allow for traversal of non-continuous boards.
 
+### [Team](https://github.com/Roboticy3/Mess/tree/main/Objects/Team.gd)
+A team has a set of pieces belonging to it, a color, and properties for whether it has friendly fire, its forward direction, and an Array of Players which can interact with its pieces.
+
 ## [Objects/Pieces](https://github.com/Roboticy3/Mess/tree/main/Objects/Pieces)
 ### [Piece](https://github.com/Roboticy3/Mess/tree/main/Objects/Pieces/Piece.gd)
 A Piece handles the internal logic for a piece, and sends instructions the Board for which available squares to try and mark and other instructions generated from the [piece instruction](https://github.com/Roboticy3/Mess/wiki/Writing-Boards-and-Pieces#piece-stages-and-builtin-variables) file. Currently, it doesn't actually do much other than store the piece's position and custom properties.
@@ -27,12 +30,12 @@ PieceMesh handles the visual and physical aspects of a piece. Like BoardMesh, Pi
 ## [Objects/Player](https://github.com/Roboticy3/Mess/tree/main/Objects/Player)
 Currently consists of only one script handling the movement of the player via a Camera and spherical Shape for colliding with the world. Currently Player.gd uses a custom system for handling inputs which needs to be worked on.
 
-## [Objects/](https://github.com/Roboticy3/Mess/tree/main/Objects)
-### [Instruction](https://github.com/Roboticy3/Mess/tree/main/Objects/Instruction.gd)
-The Instruction object consists of a single line of text read from an instruction [instruction](https://github.com/Roboticy3/Mess/wiki/Writing-Boards-and-Pieces) file. The Instruction object is responsible for looking at variable tables relevant to the line and computing an array of floats from its contents.
-
-### [Team](https://github.com/Roboticy3/Mess/tree/main/Objects/Team.gd)
-A team has a set of pieces belonging to it, a color, and properties for whether it has friendly fire, its forward direction, and an Array of Players which can interact with its pieces.
+## [Objects/Geometery](https://github.com/Roboticy3/Mess/tree/main/Objects/Geometery)
 
 ### [Triangle](https://github.com/Roboticy3/Mess/tree/main/Objects/Triangle.gd)
 A geometric class used for computing intersections and coordinates with triangles, similar to Bound.gd
+
+### [Objects/Instructions](https://github.com/Roboticy3/Mess/tree/main/Objects/Instruction)
+
+### [Instruction](https://github.com/Roboticy3/Mess/tree/main/Objects/Instruction.gd)
+The Instruction object consists of a single line of text read from an instruction [instruction](https://github.com/Roboticy3/Mess/wiki/Writing-Boards-and-Pieces) file. The Instruction object is responsible for looking at variable tables relevant to the line and computing an array of floats from its contents.
