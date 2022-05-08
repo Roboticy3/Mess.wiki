@@ -35,7 +35,7 @@ Currently consists of only one script handling the movement of the player via a 
 A geometric class used for computing data about triangles (e.g. barycentric coords, area, etc.).
 ### [DuplicateMap](https://github.com/Roboticy3/Mess/tree/main/Objects/DuplicateMap.gd)
 Instantiates and wraps a PoolRealArray Dictionary of PoolIntArrays representing vertex data and the vertex indices of an input MeshDataTool sharing that data.
-### [MeshGraph]((https://github.com/Roboticy3/Mess/tree/main/Objects/MeshGraph.gd)
+### [MeshGraph](https://github.com/Roboticy3/Mess/tree/main/Objects/MeshGraph.gd)
 Instantiates graphs of faces and verts as Arrays from an input MeshDataTool and DuplicateMap.
 
 ## [Objects/Instructions](https://github.com/Roboticy3/Mess/tree/main/Objects/Instruction)
