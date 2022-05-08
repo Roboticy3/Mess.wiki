@@ -4,6 +4,4 @@ Imported meshes usually do anything mechanical (mapping the board, physics, etc)
 
 The origin of the mesh is immensely important to how it behaves. Pieces have their origin places in the center of the square, so making their origin at their "base" is the only way to reliably place them _on_ the board instead of _in_ them
 
-Piece instructions have [built in variables](https://github.com/Roboticy3/Mess/wiki/Writing-Boards-and-Pieces#piece-builtin-variables) which allow for them to ignore various transformations imparted on them by their BoardMesh owner, using these can lead to some strange behavior, but if you wanted to make, say, poker, where the cards only move under certain conditions, so [translate_mode](https://github.com/Roboticy3/Mess/wiki/Writing-Boards-and-Pieces#piece-builtin-variables) would have to change over time.
-
-Board instructions will have a built in variable in the future for changing the opacity of their BoardMesh
+Board builtin variables have settings for the opacity and collision of the board and its pieces. Depending on how the board is shaped and sized, mixing and matching these properties may be necessary. By default, both the board and its pieces have collision and the board is slightly transparent. Pieces can also be given opacity values with multiply by the board's setting if their product is less than 1.0, in which case the piece is instead flagged as opaque to avoid lighting issues.
