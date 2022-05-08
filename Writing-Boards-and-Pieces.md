@@ -89,9 +89,12 @@ Every vector mentioned here really denotes a position relative to the piece's po
 `#This represents something like a pawn checking its left diagonal for a possible capture`
 
 `?1 1 moves = 1 #checks the vector 1, 1 from this piece's position for a piece`
-`#if a piece is found, THEIR property "moves" is used in the comparison, not this piece's. Unfortunately, properties of other pieces cannot be called outside of conditionals at the current time`
+`#if a piece is found, THEIR property "moves" is used in the comparison, not this piece's. This reformats any subsequent variables with the values at (1, 1) from the current piece until another similar conditional is called`
 
 `#either of these square-related checks will not return a vector if the square is empty`
+
+`1 1 0 1 #up to 2 extra numbers can be added onto marks`
+`#the first is the line type, 0 will find the shortest path from the piece to the mark and mark everything along the way, 1 will do the same but will not stop until it runs into another piece or exits the board, and 2 will jump to the target mark`
 
 `0 1 distance_traveled 1 #adds the mark 0 1,`
 `#selecting this mark as the piece's move updates/creates its variable distance_traveled with the value 1.0,`
@@ -103,7 +106,7 @@ Every vector mentioned here really denotes a position relative to the piece's po
 
 `c #create stage 3, create pieces relative to the new position`
 
-`?distance_travelled >= 7 4 0 0 #properties on pieces or boards can be cheched as if they were any other float,`
+`?distance_travelled >= 7 4 0 0 #properties on pieces or boards can be checked as if they were any other float,`
 `#the three numbers here are the type of piece to be created (4 on a default board is queen) and its location (0 0 will overwrite this piece on the board)`
 `#This system will effectively enable mechanics like promotion`
 
