@@ -6,14 +6,14 @@ The end result is a little underwhelming, the interpreter rules for writing boar
 # Making a Board
 A board is defined by the following file structure:
 
-1. [board name] (folder) 
+ - [board name] (folder) 
 
-    1. b_[board name].txt
+     - b_[board name].txt
 
-    2. meshes (folder)
+     - meshes (folder)
 
-      1. [board name].obj
+       - [board name].obj
 
-      2. [board name].mtl
+       - [board name].mtl
 
 The folder [board name] is placed in the [Instructions](https://github.com/Roboticy3/Mess/tree/main/Instructions) folder, or wherever pieces are also stored, and the board is loaded from the file path of its folder.
