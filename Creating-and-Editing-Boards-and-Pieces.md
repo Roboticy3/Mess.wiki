@@ -50,4 +50,6 @@ b_[board name].txt can also load piece files, which are stored in "packs" like t
 
 Pieces work similarly, except they are grouped together, and loaded individually instead of by their folder.
 
+#Writing Boards and Pieces
+Syntax is WIP, I'll document it later, but its subject to change, and the old wiki page on it was so crusty I had to delete it.
 
