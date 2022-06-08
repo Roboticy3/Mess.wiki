@@ -6,7 +6,7 @@ The end result is a little underwhelming, the interpreter rules for writing boar
 # Making a Board
 A board is defined by the following file structure:
 
- - [board name] (folder) 
+ - Instructions/[board name] (folder) 
 
      - b_[board name].txt
 
@@ -17,3 +17,31 @@ A board is defined by the following file structure:
        - [board name].mtl
 
 The folder [board name] is placed in the [Instructions](https://github.com/Roboticy3/Mess/tree/main/Instructions) folder, or wherever pieces are also stored, and the board is loaded from the file path of its folder.
+
+b_[board name].txt determines the behavior of the board - the teams it has, the pieces on it, the shape of the board, etc - and can load .obj files as long as they have a .mtl file of the same name is present. These model files can be anywhere in the [board name] folder, but I like to give them their own folder. b_[board name].txt can also load piece files, which are stored in "packs" like this:
+
+ - Instructions/pieces/[pack name] (folder)
+
+     - p_[piece name 1].txt
+
+     - p_[piece name 2].txt
+
+     - p_[piece name 3].txt
+
+     - ...
+
+     - meshes (folder)
+
+       - [piece name 1].obj
+
+       - [piece name 1].mtl
+
+       - [piece name 2].obj
+
+       - [piece name 2].mtl
+
+       - [piece name 3].obj
+
+       - [piece name 3].mtl
+
+       - ...
