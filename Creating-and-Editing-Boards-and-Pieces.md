@@ -5,17 +5,31 @@ The end result is a little underwhelming, the interpreter rules for writing boar
 
 # Making a Board
 A board is defined by a file structure
+
 > [board name] (folder)
+
 > > b_[board name].txt
+
 > > pieces (folder)
+
 > > > p_[custom piece 1].txt
+
 > > > p_[custom piece 2].txt
+
 > > > ...
+
 > > meshes
+
 > > > [board name].obj
+
 > > > [board name].mtl
+
 > > > [custom piece 1].obj
+
 > > > [custom piece 1].mtl
+
 > > > [custom piece 2].obj
+
 > > > [custom piece 2].mtl
+
 > > > ...
