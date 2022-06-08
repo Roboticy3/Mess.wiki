@@ -4,32 +4,16 @@ Though I don't expect it to get very popular, Mess is ultimately going to be abo
 The end result is a little underwhelming, the interpreter rules for writing boards and pieces never throws an error, and instead just chugs along in confusion when you do something wrong. There is currently no syntax highlighting or visual editor, so making boards or pieces takes some patience. Also, most of the features of the piece interpreter are still under development. To avoid constant wiki updates, I'm still going to write them down but just with a quick mention that they aren't in the game yet.
 
 # Making a Board
-A board is defined by a file structure
+A board is defined by the following file structure:
 
-> [board name] (folder)
+> [board name] (folder) 
 
 > > b_[board name].txt
 
-> > pieces (folder)
-
-> > > p_[custom piece 1].txt
-
-> > > p_[custom piece 2].txt
-
-> > > ...
-
-> > meshes
+> > meshes (folder)
 
 > > > [board name].obj
 
 > > > [board name].mtl
 
-> > > [custom piece 1].obj
-
-> > > [custom piece 1].mtl
-
-> > > [custom piece 2].obj
-
-> > > [custom piece 2].mtl
-
-> > > ...
+The folder [board name] is placed in the [Instructions](https://github.com/Roboticy3/Mess/tree/main/Instructions) folder, or wherever pieces are also stored, and the board is loaded from the file path of its folder.
