@@ -5,5 +5,5 @@ The end result is a little underwhelming, the interpreter rules for writing boar
 
 # Making a Board
 A board has a file structure with a naming convention as such
-boardname
-> 
+> boardname
+> > b_boardname.txt
