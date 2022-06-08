@@ -18,7 +18,9 @@ A board is defined by the following file structure:
 
 The folder [board name] is placed in the [Instructions](https://github.com/Roboticy3/Mess/tree/main/Instructions) folder, or wherever pieces are also stored, and the board is loaded from the file path of its folder.
 
-b_[board name].txt determines the behavior of the board - the teams it has, the pieces on it, the shape of the board, etc - and can load .obj files as long as they have a .mtl file of the same name is present. These model files can be anywhere in the [board name] folder, but I like to give them their own folder. b_[board name].txt can also load piece files, which are stored in "packs" like this:
+b_[board name].txt determines the behavior of the board - the teams it has, the pieces on it, the shape of the board, etc - and can load .obj files as long as they have a .mtl file of the same name is present to use as its shape in-game. These model files can be anywhere in the [board name] folder, but I like to give them their own folder. 
+
+b_[board name].txt can also load piece files, which are stored in "packs" like this:
 
  - Instructions/pieces/[pack name] (folder)
 
