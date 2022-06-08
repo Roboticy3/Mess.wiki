@@ -47,3 +47,7 @@ b_[board name].txt can also load piece files, which are stored in "packs" like t
        - [piece name 3].mtl
 
        - ...
+
+Pieces work similarly, except they are grouped together, and loaded individually instead of by their folder.
+
+
