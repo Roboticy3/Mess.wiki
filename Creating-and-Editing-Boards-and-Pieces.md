@@ -68,8 +68,9 @@ m #this is a block indicator, which will start the block with the matching label
 1 2 3 4 #vectors of numbers can be written like this, numbers with spaces between them. This line will be interpreted as an Array [1, 2, 3, 4]
 ?var1 > 1 ?var2 < 1 5 6 #vectors of numbers can be prefixed with conditionals like this. If a conditional fails, the rest of the line will not be interpreted
 ```
-Blocks are also sometimes referred to as "phases" (by Board.gd and Piece.gd) or "stages" (by Reader.gd)
-The lines are also in no particular order aside from different blocks being explicitly separate.
-Different blocks all have their own unique syntax rules designed for the behaviors they are meant to create.
+Quick facts about Board and Piece files:
+* Blocks are also sometimes referred to as "phases" (by Board.gd and Piece.gd) or "stages" (by Reader.gd)
+* The lines are also in no particular order aside from different blocks being explicitly separate.
+* Different blocks all have their own unique syntax rules designed for the behaviors they are meant to create.
 
 
