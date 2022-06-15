@@ -51,6 +51,10 @@ b_[board name].txt can also load piece files, which are stored in "packs" like t
 Pieces work similarly, except they are grouped together, and loaded individually instead of by their folder.
 
 # Writing Boards and Pieces
-Syntax is WIP, I'll document it later, but its subject to change, and the old wiki page on it was so crusty I had to delete it.
-I'll do my best to fill out this section soon.
+Boards and Pieces have behaviors saved in text files. These text files are sorted into a linear sequence of blocks started by single-character lines which each have there own unique syntax with a couple similarities:
+
+Both Piece and Board behaviors have an opening block interpreted as the first lines of text in the file before a block indicator, which looks like this:
+```
+bruhbruhbruh
+```
 
