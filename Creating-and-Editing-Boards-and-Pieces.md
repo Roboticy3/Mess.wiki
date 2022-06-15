@@ -54,7 +54,18 @@ Pieces work similarly, except they are grouped together, and loaded individually
 Boards and Pieces have behaviors saved in text files. These text files are sorted into a linear sequence of blocks started by single-character lines which each have there own unique syntax with a couple similarities:
 
 Both Piece and Board behaviors have an opening block interpreted as the first lines of text in the file before a block indicator, which looks like this:
+
 ```
-bruhbruhbruh
+#comment like this
+ingame_piecename #the first line in a text file will always be the in-game name of the piece or board
+meshes/modelname #this line will point to the .obj the piece or board will use as a model
+
+var1 0 #variables can be set to the piece or board like this
+var2 2
+
+m #this is a block indicator, which will start the block with the matching label m. The m block is where pieces determine how they create marks on the board
+
+1 2 3 4 #vectors of numbers can be written like this, numbers with spaces between them
+?var1 > 1 ?var2 < 1 5 6 #vectors of numbers can be prefixed with conditionals like this. If a conditional fails, the rest of the line will not be interpereted
 ```
 
