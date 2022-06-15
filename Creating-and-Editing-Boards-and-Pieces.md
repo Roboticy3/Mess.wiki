@@ -65,7 +65,9 @@ var2 2
 
 m #this is a block indicator, which will start the block with the matching label m. The m block is where pieces determine how they create marks on the board
 
-1 2 3 4 #vectors of numbers can be written like this, numbers with spaces between them
-?var1 > 1 ?var2 < 1 5 6 #vectors of numbers can be prefixed with conditionals like this. If a conditional fails, the rest of the line will not be interpereted
+1 2 3 4 #vectors of numbers can be written like this, numbers with spaces between them. This line will be interpreted as an Array [1, 2, 3, 4]
+?var1 > 1 ?var2 < 1 5 6 #vectors of numbers can be prefixed with conditionals like this. If a conditional fails, the rest of the line will not be interpreted
 ```
+Blocks are also sometimes referred to as "phases" (by Board.gd and Piece.gd) or "stages" (by Reader.gd)
+
 
