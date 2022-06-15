@@ -69,5 +69,7 @@ m #this is a block indicator, which will start the block with the matching label
 ?var1 > 1 ?var2 < 1 5 6 #vectors of numbers can be prefixed with conditionals like this. If a conditional fails, the rest of the line will not be interpreted
 ```
 Blocks are also sometimes referred to as "phases" (by Board.gd and Piece.gd) or "stages" (by Reader.gd)
+The lines are also in no particular order aside from different blocks being explicitly separate.
+Different blocks all have their own unique syntax rules designed for the behaviors they are meant to create.
 
 
