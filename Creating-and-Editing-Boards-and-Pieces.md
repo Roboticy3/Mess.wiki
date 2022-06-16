@@ -74,6 +74,9 @@ Quick facts about Board and Piece files:
 * Blocks are also sometimes referred to as "phases" (by Board.gd and Piece.gd) or "stages" (by Reader.gd)
 * The lines are also in no particular order aside from different blocks being explicitly separate.
 * Different blocks all have their own unique syntax rules designed for the behaviors they are meant to create.
-* Be careful when updating variables, as the desired length of a vector of numbers changes based on the block you are in, and can create ambiguities where the user wants to update a variable at the end of a line but Mess instead reads its value as part of the vector. Additionally, all Board Instructions after the first block indicator do not acknowledge variable updates or initializations.
+Notes on Variables
+* Be careful when updating variables, as the desired length of a vector of numbers changes based on the block you are in, and can create ambiguities where the user wants to update a variable at the end of a line but Mess instead reads its value as part of the vector because its not done taking input.
+* Additionally, all Board Instructions after the first block indicator do not acknowledge variable updates or initializations.
+* Variables are stored as floats or Strings
 
 
