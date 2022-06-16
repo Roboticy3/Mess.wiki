@@ -66,9 +66,14 @@ var2 2
 m #this is a block indicator, which will start the block with the matching label m. The m block is where pieces determine how they create marks on the board
 
 1 2 3 4 #vectors of numbers can be written like this, numbers with spaces between them. This line will be interpreted as an Array [1, 2, 3, 4]
+
 ?var1 > 1 ?var2 < 1 5 6 #vectors of numbers can be prefixed with conditionals like this. If a conditional fails, the rest of the line will not be interpreted
+
 1 2 5 3 var3 6 #variables can be initialized or updated at the end of lines, these updates will execute if the line is "used." 
 #The definition of using a line depends on a block. But in the case of a Piece's "m" stage the line will be used if the square highlighted on the board by the same line is clicked on by the player.
+
+1+2 2/4 5%6 12*3 4+var1 #terms can contain algebraic expressions like these, which will not update variables involved within them
+var20 #variables are parsed from strings to strings of digits before being evaluated, so this expression will have the same value as var2*10
 ```
 Quick facts about Board and Piece files:
 * Blocks are also sometimes referred to as "phases" (by Board.gd and Piece.gd) or "stages" (by Reader.gd)
@@ -77,6 +82,6 @@ Quick facts about Board and Piece files:
 Notes on Variables
 * Be careful when updating variables, as the desired length of a vector of numbers changes based on the block you are in, and can create ambiguities where the user wants to update a variable at the end of a line but Mess instead reads its value as part of the vector because its not done taking input.
 * Additionally, all Board Instructions after the first block indicator do not acknowledge variable updates or initializations.
-* Variables are stored as floats or Strings
+* Variables are stored as floats or Strings depending on whether the interpreter can or cannot calculate a float value from the term being assigned to a variable.
 
 
