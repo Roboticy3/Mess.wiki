@@ -67,6 +67,8 @@ m #this is a block indicator, which will start the block with the matching label
 
 1 2 3 4 #vectors of numbers can be written like this, numbers with spaces between them. This line will be interpreted as an Array [1, 2, 3, 4]
 ?var1 > 1 ?var2 < 1 5 6 #vectors of numbers can be prefixed with conditionals like this. If a conditional fails, the rest of the line will not be interpreted
+1 2 5 3 var3 6 #variables can be initialized or updated at the end of lines, these updates will execute if the line is "used." 
+#The definition of using a line depends on a block. But in the case of a Piece's "m" stage the line will be used if the square highlighted on the board by the same line is clicked on by the player.
 ```
 Quick facts about Board and Piece files:
 * Blocks are also sometimes referred to as "phases" (by Board.gd and Piece.gd) or "stages" (by Reader.gd)
