@@ -81,8 +81,7 @@ Quick facts about Board and Piece files:
 * Different blocks all have their own unique syntax rules designed for the behaviors they are meant to create.
 
 Notes on Variables
-* Be careful when updating variables, as the desired length of a vector of numbers changes based on the block you are in, and can create ambiguities where the user wants to update a variable at the end of a line but Mess instead reads its value as part of the vector because its not done taking input.
-* Additionally, all Board Instructions after the first block indicator do not acknowledge variable updates or initializations.
+* All Board Instructions after the first block indicator do not acknowledge variable updates or initializations.
 * Variables are stored as floats or Strings depending on whether the interpreter can or cannot calculate a float value from the term being assigned to a variable.
 
 
