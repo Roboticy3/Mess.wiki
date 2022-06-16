@@ -81,7 +81,7 @@ Quick facts about Board and Piece files:
 * Different blocks all have their own unique syntax rules designed for the behaviors they are meant to create.
 
 Notes on Variables
-* All Board Instructions after the first block indicator do not acknowledge variable updates or initializations.
+* All Board Instructions after the first block indicator do not acknowledge variable updates or initializations, but can still read them.
 * Variables are stored as floats or Strings depending on whether the interpreter can or cannot calculate a float value from the term being assigned to a variable.
 
 
