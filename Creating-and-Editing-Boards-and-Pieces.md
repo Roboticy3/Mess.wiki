@@ -63,17 +63,21 @@ meshes/modelname #this line will point to the .obj the piece or board will use a
 var1 0 #variables can be set to the piece or board like this
 var2 2
 
-m #this is a block indicator, which will start the block with the matching label m. The m block is where pieces determine how they create marks on the board
+m #this is a block indicator, which will start the block with the matching label m. 
+#The m block is where pieces determine how they create marks on the board
 
-1 2 3 4 #vectors of numbers can be written like this, numbers with spaces between them. This line will be interpreted as an Array [1, 2, 3, 4]
+1 2 3 4 #vectors of numbers can be written like this, numbers with spaces between them. 
+#This line will be interpreted as an Array [1, 2, 3, 4]
 
-?var1 > 1 ?var2 < 1 5 6 #vectors of numbers can be prefixed with conditionals like this. If a conditional fails, the rest of the line will not be interpreted
-
-1 2 5 3 var3 6 #variables can be initialized or updated at the end of lines, these updates will execute if the line is "used." 
-#The definition of using a line depends on a block. But in the case of a Piece's "m" stage the line will be used if the square highlighted on the board by the same line is clicked on by the player.
+?var1 > 1 ?var2 < 1 5 6 #vectors of numbers can be prefixed with conditionals like this. 
+#If a conditional fails, the rest of the line will not be interpreted
+#Conditionals can also "interrupt" lines like this:
+1 2 ?var1 < 2 3 4
 
 1+2 2/4 5%6 12*3 4+var1 #terms can contain algebraic expressions like these, which will not update variables involved within them
-var20 #variables are parsed from strings to strings of digits before being evaluated, so this expression will have the same value as var2*10
+var20 #variables are parsed from strings to strings of digits before being evaluated.
+#Therefore, the above expression will have the value of var2 with an added 0 and the end.
+#If var20 were a variable, the value of var20 would be used instead.
 ```
 Quick facts about Board and Piece files:
 * Blocks are also sometimes referred to as "phases" (by Board.gd and Piece.gd) or "stages" (by Reader.gd)
