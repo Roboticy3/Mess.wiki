@@ -49,7 +49,7 @@ Each instruction line in the mark block can output 2 or more numbers.
 
 The first two numbers form a direction in which to place a mark, or multiple marks, on the board. This direction is rotated by the piece's angle to create a position on the board to mark, the mark position. 
 
-The last 2 numbers are modes or settings that apply to their line and every line below them when they are set:
+The last 2 numbers are modes or settings that apply to their line and every line below them until there is a line where they are updated again:
 
 The 3rd number is the "line type," which determines how marks will be laid out on the board from the instruction.
  - "0" (default) : The board will mark every square between this piece and the mark position, and then the mark position. This process will be exited if the board runs into a square that the piece cannot take. This is how pawns and kings move.
@@ -102,11 +102,11 @@ Each instruction line in the take block can output 2 or more numbers.
 
 The first 2 numbers form a direction in which to remove a piece. This direction is rotated by the piece's angle to create a position on the board to take, the take position. 
 
-The 3rd number is a mode or setting that applies to their line and every line below them when they are set:
+The 3rd number is a mode or setting that applies to their line and every line below them until there is a line where they are updated again:
  - "-1" (default) : This take will be executed no matter the mark that a piece moves with.
  - anything else (index) : This take will only be executed if the index of the mark that a piece moves with matches its value.
 
-Here is an example of the take block working with the mark block that finally defines En-Passant, in [p_pawn.txt](https://github.com/Roboticy3/Mess/blob/main/Instructions/pieces/default/p_pawn.txt):
+Here is an example of the take block working with the mark block that finally defines En-Passant in [p_pawn.txt](https://github.com/Roboticy3/Mess/blob/main/Instructions/pieces/default/p_pawn.txt):
 ```
 #Starting in mark block
 #Instructions with index 4 and 5
@@ -119,3 +119,27 @@ t #begin take block (end mark block)
 0 -1 4
 0 -1 5
 ```
+
+Since the third number defaults to -1, but the 3rd number indicates a move which propagates down on lines after it is updated, adding a take instruction that applies to any move after the two above would require and additional -1 at the end to reset the index back to default.
+
+### The Create Block
+Each instruction line in the create block can output 3 or more numbers.
+
+The 1st number indicates the type of piece being created. The board keeps an array of piece types, which can then be referenced by this number via their index. For example, in the default board, piece 0 is the pawn, 1 is the rook, 2 is the knight, 3 is the bishop, 4 is the queen and 5 is the king. These values vary from board to board.
+
+The 2nd and 3rd numbers form a direction in which to create a piece. This direction is rotated by the piece's angle to create a position on the board at which to create a piece, the create position.
+
+The 4th number is a mode or setting that applies to their line and every line below them until there is a line where they are updated again:
+ - "-1" (default) : This create will be executed no matter the mark that a piece moves with.
+ - anything else (index) : This create will only be executed if the index of the mark that a piece moves with matches its value.
+
+Here is an example of a working create block that adds pawn queening in [p_pawn.txt](https://github.com/Roboticy3/Mess/blob/main/Instructions/pieces/default/p_pawn.txt):
+```
+c #begin the create block
+
+#Add the pawn's double and moves variables together to get the total number of squares forward it has travelled.
+#In default chess, promotion distance is 6, so check if the sum equals that value.
+?double+moves >= 6 4 0 0
+```
+
+This is far from a professional implementation of pawn promotion, as professional chess allows players to promote a pawn to anything that fits the situation, usually to avoid a queen-created stalemate. This would require a new behavior that has not yet been implemented, which means that promotions strictly creating queens is how things are going to be for now.
