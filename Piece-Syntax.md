@@ -20,10 +20,10 @@ Pieces have built-in variables whose values affect the behavior of the pieces wi
 Piece files have one special conditional property, which is that they can check squares for presence and check the variables of other pieces on the board with the following syntax:
 
 ```
-?1 1 0 #will evaluate to an empty vector if the square in the 1, 1 direction from this piece is empty.
+?1 1 0 #will evaluate to an empty vector if the square in the 1, 1 direction from this piece is empty or has a non-takeable piece.
 #Otherwise, it will evaluate to 0
 
-?1 1 ff = 0 0 #will evaluate to an empty vector if the square in the 1, 1 direction from this piece is empty.
+?1 1 ff = 0 0 #will evaluate to an empty vector if the square in the 1, 1 direction from this piece is empty or has a non-takeable piece.
 #Will also evaluate to an empty vector if the piece in the 1, 1 direction from this piece does not have an "ff" value of 0.
 #Otherwise, it will evaluate to 0
 ```
@@ -37,56 +37,85 @@ Piece files have 4 blocks for different behaviors that are abstracted from the m
 
 Both boards and pieces have the same "opening" or "header" block where their name, model, and extra variables can be defined. This block has to go first. Otherwise, Piece blocks do not have to be in any particular order.
 
-In p_rook.txt:
+In [p_rook.txt](https://github.com/Roboticy3/Mess/blob/main/Instructions/pieces/default/p_rook.txt):
 ```
+#Define the name of the piece in-game as "rook" and its mesh as rook.obj from the pack's meshes folder
 rook
 meshes/rook.obj
-
-m #begin mark block
-0 1 2 #create a mark one square in the direction 0, 1 with line type 2
-1 0
-0 -1
--1 0
 ```
 
 ### The Mark Block
-The mark block can contain up to 4 numbers. 
+Each instruction line in the mark block can output 2 or more numbers.
 
 The first two numbers form a direction in which to place a mark, or multiple marks, on the board. This direction is rotated by the piece's angle to create a position on the board to mark, the mark position. 
 
-The last two numbers are modes or settings that apply to their line and every line below them when they are set:
+The last 2 numbers are modes or settings that apply to their line and every line below them when they are set:
 
-The third number is the "line type," which determines how marks will be laid out on the board from the instruction.
+The 3rd number is the "line type," which determines how marks will be laid out on the board from the instruction.
  - "0" (default) : The board will mark every square between this piece and the mark position, and then the mark position. This process will be exited if the board runs into a square that the piece cannot take. This is how pawns and kings move.
  - "1" (jump) : The board will ONLY try to mark the mark position, and will fail if it cannot. This is how knights move.
  - "2" (infinite) : Similar to default, except the board does not stop at the mark position, it will continue generating marks in the same direction until a not takeable position is met.
 
 A position is not takeable if it is covered by a piece that cannot be taken, or if it is out of bounds of the board.
 
-The fourth number is the "move type," which modifies what squares are takeable for this instruction. Empty squares will always be takeable.
+The 4th number is the "move type," which modifies what squares are takeable for this instruction. Empty squares will always be takeable.
  - "0" (default) : Marks generated from this instruction can take pieces on other teams, but not pieces on the same team unless the piece has friendly fire.
  - "1" (weak) : Marks generated from this instruction cannot take any occupied squares. This is how the pawn's forward moves work.
  - "2" (strong) : Marks generated from this instruction can take any square.
 
 Having friendly fire as a mechanic is made slightly redundant by these move types, so it may be removed later.
 
-Here is an example of the opening and mark blocks, in p_pawn.txt:
+Here is an example of the opening and mark blocks, in [p_pawn.txt](https://github.com/Roboticy3/Mess/blob/main/Instructions/pieces/default/p_pawn.txt):
 ```
 pawn
 #the model for the pawn is the default model, so it does not need to be set manually.
 double 0 #pawns have 1 double move, this variable keeps track of if double has been moved.
 
-m
+m #begin mark block (end opening block)
+
+#Instrucion index 0
 0 1 0 1 #mark 1 square forward with default line (though jump would have an equivalent effect) and weak move type.
 
+#Instruction index 1
 ?moves < 1 0 2 double 1 #mark 2 squares forward with default line type if the pawn has not moved yet.
 #This instruction technically marks 1 square forward as well, but the first mark takes priority.
-#Therefored, the first square ahead will always have index 0, while the second will always have index 1
+#Therefore, the first square ahead will always have index 0, while the second will always have index 1
 
+#Instructions with index 2 and 3
+#These two lines check the forward diagonals of the pawn for if they contain takeable pieces.
+#They also reset the move type to default so the pawn can take pieces with these moves.
 ?1 1 1 1 0 0 
 ?-1 1 -1 1 0 0
+#One of the main quirks of my code is that the move type has to be reset in both lines and following lines later on.
+#This is because if either conditional fail, the board will not see their line type and will not reset it.
+#This is true for all conditionals.
+
+#the pawn has other blocks not shown here.
+```
+
+Mark instructions that are not successfully interpreted but still have contents will still be indexed. This allows for "dummy" mark instructions that don't do anything but offset the indices of all future instructions by 1.
+
+Also, the En-Passant rule is missing. This can only be defined once behaviors can be defined for the pawn take squares other than its own.
+
+### The Take Block
+Each instruction line in the take block can output 2 or more numbers.
+
+The first 2 numbers form a direction in which to remove a piece. This direction is rotated by the piece's angle to create a position on the board to take, the take position. 
+
+The 3rd number is a mode or setting that applies to their line and every line below them when they are set:
+ - "-1" (default) : This take will be executed no matter the mark that a piece moves with.
+ - anything else (index) : This take will only be executed if the index of the mark that a piece moves with matches its value.
+
+Here is an example of the take block working with the mark block that finally defines en-passant, in [p_pawn.txt](https://github.com/Roboticy3/Mess/blob/main/Instructions/pieces/default/p_pawn.txt):
+```
+#Starting in mark block
+#Instructions with index 4 and 5
 ?-1 0 double = 1 ?moves = 1 -1 1 0 0
 ?1 0 double = 1 ?moves = 1 1 1 0 0
 
-#the pawn has other blocks not shown here.
+t #begin take block (end mark block)
+
+#Take the square behind the pawn if the move taken has an index of 4 or 5
+0 -1 4
+0 -1 5
 ```
