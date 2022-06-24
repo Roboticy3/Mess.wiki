@@ -75,6 +75,7 @@ m #this is a block indicator, which will start the block with the matching label
 1 2 ?var1 < 2 3 4
 
 1+2 2/4 5%6 12*3 4+var1 #terms can contain algebraic expressions like these, which will not update variables involved within them
+
 var20 #variables are parsed from strings to strings of digits before being evaluated.
 #Therefore, the above expression will have the value of var2 with an added 0 and the end.
 #If var20 were a variable, the value of var20 would be used instead.
