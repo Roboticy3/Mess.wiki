@@ -16,6 +16,17 @@ Pieces have built-in variables whose values affect the behavior of the pieces wi
  - "scale" : Multiplies the piece's scale in 3D space. 
  - "opacity" : Multiplies the opacity of this piece's model. 
 
+## Piece Conditionals
+Piece files have one special conditional property, which is that they can check squares for presence and check the variables of other pieces on the board with the following syntax:
+
+```
+?1 1 0 #will evaluate to an empty vector if the square in the 1, 1 direction from this piece is empty.
+#Otherwise, it will evaluate to 0
+
+?1 1 ff = 0 0 #will evaluate to an empty vector if the square in the 1, 1 direction from this piece is empty or its piece does not have an "ff" value of 0.
+#Otherwise, it will evaluate to 0
+```
+
 ## Piece Blocks
 Piece files have 4 blocks for different behaviors that are abstracted from the mechanics of regular chess to be compatible with other games.
  - "m" : The mark block, used to place selectable marks on the board that this piece can move to.
