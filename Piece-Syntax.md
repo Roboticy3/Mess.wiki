@@ -23,7 +23,8 @@ Piece files have one special conditional property, which is that they can check 
 ?1 1 0 #will evaluate to an empty vector if the square in the 1, 1 direction from this piece is empty.
 #Otherwise, it will evaluate to 0
 
-?1 1 ff = 0 0 #will evaluate to an empty vector if the square in the 1, 1 direction from this piece is empty or its piece does not have an "ff" value of 0.
+?1 1 ff = 0 0 #will evaluate to an empty vector if the square in the 1, 1 direction from this piece is empty.
+#Will also evaluate to an empty vector if the piece in the 1, 1 direction from this piece does not have an "ff" value of 0.
 #Otherwise, it will evaluate to 0
 ```
 
