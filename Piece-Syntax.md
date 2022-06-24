@@ -95,7 +95,7 @@ m #begin mark block (end opening block)
 
 Mark instructions that are not successfully interpreted but still have contents will still be indexed. This allows for "dummy" mark instructions that don't do anything but offset the indices of all future instructions by 1.
 
-Also, the En-Passant rule is missing. This can only be defined once behaviors can be defined for the pawn take squares other than its own.
+Also, the En-Passant rule is missing. Most of my friends agreed that this is probably for the best, but I think En-Passant is a great demonstration of a "taking" behavior that chess pieces implicitly use whenever they move over an enemy piece. However, this sort of behavior would be messy to explicitly define without a different block, so taking has its own:
 
 ### The Take Block
 Each instruction line in the take block can output 2 or more numbers.
@@ -106,7 +106,7 @@ The 3rd number is a mode or setting that applies to their line and every line be
  - "-1" (default) : This take will be executed no matter the mark that a piece moves with.
  - anything else (index) : This take will only be executed if the index of the mark that a piece moves with matches its value.
 
-Here is an example of the take block working with the mark block that finally defines en-passant, in [p_pawn.txt](https://github.com/Roboticy3/Mess/blob/main/Instructions/pieces/default/p_pawn.txt):
+Here is an example of the take block working with the mark block that finally defines En-Passant, in [p_pawn.txt](https://github.com/Roboticy3/Mess/blob/main/Instructions/pieces/default/p_pawn.txt):
 ```
 #Starting in mark block
 #Instructions with index 4 and 5
