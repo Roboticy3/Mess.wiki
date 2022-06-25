@@ -20,10 +20,10 @@ Pieces have built-in variables whose values affect the behavior of the pieces wi
 Piece files have one special conditional property, which is that they can check squares for presence and check the variables of other pieces on the board with the following syntax:
 
 ```
-?1 1 0 #will evaluate to an empty vector if the square in the 1, 1 direction from this piece is empty or has a non-takeable piece.
+?1 1 0 #will not evaluate if the square in the 1, 1 direction from this piece is empty or has a non-takeable piece.
 #Otherwise, it will evaluate to 0
 
-?1 1 ff = 0 0 #will evaluate to an empty vector if the square in the 1, 1 direction from this piece is empty or has a non-takeable piece.
+?1 1 ff = 0 0 #will not evaluate if the square in the 1, 1 direction from this piece is empty or has a non-takeable piece.
 #Will also evaluate to an empty vector if the piece in the 1, 1 direction from this piece does not have an "ff" value of 0.
 #Otherwise, it will evaluate to 0
 ```
@@ -110,8 +110,8 @@ Here is an example of the take block working with the mark block that finally de
 ```
 #Starting in mark block
 #Instructions with index 4 and 5
-?-1 0 double = 1 ?moves = 1 -1 1 0 0
-?1 0 double = 1 ?moves = 1 1 1 0 0
+?-1 0 double*moves -1 1 0 0
+?1 0 double*moves = 1 1 1 0 0
 
 t #begin take block (end mark block)
 
