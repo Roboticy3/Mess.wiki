@@ -110,8 +110,8 @@ Here is an example of the take block working with the mark block that finally de
 ```
 #Starting in mark block
 #Instructions with index 4 and 5
-?-1 0 double*moves -1 1 0 0
-?1 0 double*moves = 1 1 1 0 0
+?-1 0 double*moves = 1 ?-1 0 team != team -1 1 0 0
+?1 0 double*moves = 1 ?1 0 team != team 1 1 0 0
 
 t #begin take block (end mark block)
 
@@ -143,3 +143,34 @@ c #begin the create block
 ```
 
 This is far from a professional implementation of pawn promotion, as professional chess allows players to promote a pawn to anything that fits the situation, usually to avoid a queen-created stalemate. This would require a new behavior that has not yet been implemented, which means that promotions strictly creating queens is how things are going to be for now.
+
+### The Relocate Block
+Each instruction line in the relocate block can output 5 numbers.
+
+The first 4 numbers represent a square to relocate a piece from and the square to relocate it to.
+
+The 5th number is a mode or setting that applies to their line and every line below them until there is a line where they are updated again:
+ - "-1" (default) : This relocate will be executed no matter the mark that a piece moves with.
+ - anything else (index) : This relocate will only be executed if the index of the mark that a piece moves with matches its value.
+
+Here is an example of the relocation block working with the mark block to allow kings to castle in [p_king.txt](https://github.com/Roboticy3/Mess/blob/main/Instructions/pieces/default/p_king.txt)
+```
+#Starting in the mark block
+#Instructions 8-11 are for castling
+
+#check to the right for two empty squares and a rook that hasnt moved
+?moves = 0 ?!1 0 ?3 0 moves = 0 2 0
+#check to the left for three empty squares and a rook that hasnt moved
+?moves = 0 ?!-1 0 ?!-3 0 ?-4 0 moves = 0 -2 0
+
+#Horizontal negative of the above
+?moves = 0 ?!-1 0 ?-3 0 moves = 0 -2 0
+?moves = 0 ?!1 0 ?!3 0 ?4 0 moves = 0 2 0
+
+r #begin relocation block
+#Attach behaviors to relocate the appropriate rook for mark Instructions 9-12
+1 0 -1 0 8
+-2 0 1 0 9
+-1 0 1 0 10
+2 0 -1 0 11
+```
