@@ -7,7 +7,7 @@ To give the piece a name and mesh, set the variables name and mesh to the name o
 
 ## Piece Built-in Variables
 Pieces have built-in variables whose values affect the behavior of the pieces without explicitly used later.
- - "name" : The in-game name of the piece. Defaults to "*name*."
+ - "name" : The in-game name of the piece. Defaults to "\*name\*."
  - "mesh" : The path to the in-game mesh of the piece, must refer to a .obj file. Defaults to "Instructions/default/meshes/default.obj", a flat plane.
  - "moves" : Counts the number of moves a piece has. Increments by 1 each time the piece is used in a turn.
  - "fx" and "fy" : The x and y coordinates of the forward direction of the piece, updated automatically. Some coordinates in Piece behaviors are referenced as local space and are rotated by these directions relative to the "default" forward direction of 0, 1 ("fx" = 0 and "fy" = 1). For example, if a Piece's forward direction is set to 0, -1, all references to local coordinates will be rotated by 180 degrees. Setting them overrides their Team's forward direction.
