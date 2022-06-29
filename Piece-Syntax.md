@@ -8,7 +8,7 @@ To give the piece a name and mesh in game, open its text file and start by setti
 From now on p_[piece_name].txt will be referred to as a "Piece file."
 
 ## Piece Built-in Variables
-Pieces have built-in variables whose values affect the behavior of the pieces without explicitly used later.
+Pieces have built-in variables whose values affect their behavior without being explicitly used, but can also be read and updated by Piece files.
  - "name" : The in-game name of the piece. Defaults to "\*name\*".
  - "mesh" : The path to the in-game mesh of the piece, must refer to a .obj file. Defaults to "Instructions/default/meshes/default.obj", a flat plane.
  - "moves" : Counts the number of moves a piece has. Increments by 1 each time the piece is used in a turn.
