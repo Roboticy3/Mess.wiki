@@ -1,9 +1,11 @@
 # Piece Syntax
 Pieces have a set of four generalized behaviors which can be used both to describe the actions of regular chess pieces and the actions of custom ones. These behaviors are organizes into the four phases readable by Piece files.
 
-To make a piece, either add to an existing pack in the [Instructions/pieces](https://github.com/Roboticy3/Mess/tree/main/Instructions/pieces) directory or make a new folder there to start a new pack. Then, add the new Piece's mesh to a meshes folder in the pack as a .obj and .mtl file, and create a text file named p_[piece_name].txt, replacing [piece_name] with the name of your Piece.
+To make a piece, either add to an existing pack in the [Instructions/pieces](https://github.com/Roboticy3/Mess/tree/main/Instructions/pieces) directory or make a new folder there to start a new pack. Then, add the new Piece's mesh to a meshes folder in the pack as a .obj and .mtl file, both with the same name. Finally, create a text file named p_[piece_name].txt, replacing [piece_name] with the name of your Piece.
 
-To give the piece a name and mesh, set the variables name and mesh to the name of the piece and the path to its mesh from its pack folder in p_[piece_name].txt.
+To give the piece a name and mesh in game, open its text file and start by setting the variable "name" to "[piece_name]" and the variable "mesh" to the path of the mesh inside the piece pack's meshes folder.
+
+From now on p_[piece_name].txt will be referred to as a "Piece file."
 
 ## Piece Built-in Variables
 Pieces have built-in variables whose values affect the behavior of the pieces without explicitly used later.
