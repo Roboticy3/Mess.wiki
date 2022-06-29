@@ -3,10 +3,12 @@ Pieces have a set of four generalized behaviors which can be used both to descri
 
 To make a piece, either add to an existing pack in the [Instructions/pieces](https://github.com/Roboticy3/Mess/tree/main/Instructions/pieces) directory or make a new folder there to start a new pack. Then, add the new Piece's mesh to a meshes folder in the pack, and create a text file named p_[piece_name].txt, replacing [piece_name] with the name of your Piece.
 
-Open the text file, the first couple lines contain (in no particular order) the in-game name of the piece, the path to the mesh of the piece (meshes/[mesh_name].obj), and any variables you wish to initialize before any behaviors are processed.
+To give the piece a name and mesh, set the variables name and mesh to the name of the piece and the path to its mesh from its pack folder.
 
 ## Piece Built-in Variables
 Pieces have built-in variables whose values affect the behavior of the pieces without explicitly used later.
+ - "name" : The in-game name of the piece. Defaults to "*name*."
+ - "mesh" : The path to the in-game mesh of the piece, must refer to a .obj file. Defaults to "Instructions/default/meshes/default.obj", a flat plane.
  - "moves" : Counts the number of moves a piece has. Increments by 1 each time the piece is used in a turn.
  - "fx" and "fy" : The x and y coordinates of the forward direction of the piece, updated automatically. Some coordinates in Piece behaviors are referenced as local space and are rotated by these directions relative to the "default" forward direction of 0, 1 ("fx" = 0 and "fy" = 1). For example, if a Piece's forward direction is set to 0, -1, all references to local coordinates will be rotated by 180 degrees. Setting them overrides their Team's forward direction.
  - "px" and "py" : The x and y coordinates of this Piece on the board, updated automatically. Setting them overrides the Board's placement of this Piece.
