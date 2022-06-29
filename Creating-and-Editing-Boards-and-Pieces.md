@@ -73,6 +73,7 @@ m #this is a block indicator, which will start the block with the matching label
 #If a conditional fails, the rest of the line will not be interpreted
 #Conditionals can also "interrupt" lines like this:
 1 2 ?var1 < 2 3 4
+#This will interperet as 1 1, or as 1 1 3 4 depending on the result of the conditional
 
 1+2 2/4 5%6 12*3 4+var1 #terms can contain algebraic expressions like these, which will not update variables involved within them
 
