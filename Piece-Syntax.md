@@ -11,14 +11,18 @@ From now on p_[piece_name].txt will be referred to as a "Piece file."
 Pieces have built-in variables whose values affect their behavior without being explicitly used, but can also be read and updated by Piece files.
  - "name" : The in-game name of the piece. Defaults to "\*name\*".
  - "mesh" : The path to the in-game mesh of the piece, must refer to a .obj file. Defaults to "Instructions/default/meshes/default.obj", a flat plane.
- - "moves" : Counts the number of moves a piece has. Increments by 1 each time the piece is used in a turn.
+ - "moves" : Counts the number of moves a piece has. Defaults to 0. Increments by 1 each time the piece is used in a turn.
+ - "team" : The index of the team of this piece in the list of teams kept by the board. Defaults to 0.
  - "fx" and "fy" : The x and y coordinates of the forward direction of the piece, updated automatically. Some coordinates in Piece behaviors are referenced as local space and are rotated by these directions relative to the "default" forward direction of 0, 1 ("fx" = 0 and "fy" = 1). For example, if a Piece's forward direction is set to 0, -1, all references to local coordinates will be rotated by 180 degrees. Setting them overrides their Team's forward direction.
  - "px" and "py" : The x and y coordinates of this Piece on the board, updated automatically. Setting them overrides the Board's placement of this Piece.
  - "angle" : The angle, in radians ofc, formed by the Piece's forward direction and the vector 0, 1. Set automatically by the Piece, please do not change this.
  - "ff" : Set to 0 or 1 to indicate if this Piece is capable of friendly fire. Pieces with friendly fire can check friendly squares as if they were enemy squares, and can therefore do things like take friendly squares. Setting it overrides their Team's friendly fire setting.
  - "scale_mode", "rotate_mode" and "translate_mode" : Set to 0, 1, or 2 for default, alternate, or removed influence respectively of the Board over this piece's transforms. For example: if "scale_mode" is set to 2 but the board scales Pieces up, this Piece will remain the same size and appear relatively small. If "rotate_mode" is set to 2, the Piece ignores rotation based on its Board and the orientation of its square in 3d space. "translate_mode" works the same for position. The value 1 for these variables is reserved for if I add another way for the Board to affect a Piece's transforms.
- - "scale" : Multiplies the piece's scale in 3D space. 
- - "opacity" : Multiplies the opacity of this piece's model. 
+ - "scale" : Multiplies the piece mesh's scale. 
+ - "opacity" : Multiplies the opacity of the piece mesh. Defaults to 1. Opacity is the transparency of a model from 0 (invisible) to 1 (solid). Decimal opacities can help with visibility on certain boards.
+ - "collision" : Set to 0, 1, or 2 for default, assert no, or assert that this piece's mesh will have collision. Default will inherit the board's properties for piece collision, assert no will ensure this piece does not have collision, and assert will ensure that it does. Collision settings can help with the movement of player cameras on certain boards.
+
+Pieces with the same in-game name will be assigned the same slots for their mesh, so if you add a piece to a board with the same "name" variable as a piece the board has already defined, it will not be able to acquire its own shape.
 
 ## Piece Conditionals
 Piece files have one special conditional property, which is that they can check squares for presence and check the variables of other pieces on the board with the following syntax:
