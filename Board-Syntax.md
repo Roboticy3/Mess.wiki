@@ -36,7 +36,7 @@ name loop
 mesh meshes/loop.obj
 ```
 
-## The Bound Block
+### The Bound Block
 Each instruction in the Bound block can output 4 numbers
 
 The first 2 numbers represent one corner of a rectangular area or tiles on the board to be considered in-bounds. 
