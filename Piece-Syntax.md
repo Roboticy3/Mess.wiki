@@ -10,7 +10,7 @@ From now on p_[piece_name].txt will be referred to as a "Piece file."
 ## Piece Built-in Variables
 Pieces have built-in variables whose values affect their behavior without being explicitly used, but can also be read and updated by Piece files.
  - "name" : The in-game name of the piece. Defaults to "\*name\*".
- - "mesh" : The path to the in-game mesh of the piece, must refer to a .obj file. Defaults to "Instructions/default/meshes/default.obj", a flat plane.
+ - "mesh" : The path to the in-game mesh of the piece, must refer to a .obj file. Defaults to "Instructions/pieces/default/meshes/pawn.obj", the default pawn model.
  - "moves" : Counts the number of moves a piece has. Defaults to 0. Increments by 1 each time the piece is used in a turn.
  - "team" : The index of the team of this piece in the list of teams kept by the board. Defaults to 0.
  - "fx" and "fy" : The x and y coordinates of the forward direction of the piece, updated automatically. Some coordinates in Piece behaviors are referenced as local space and are rotated by these directions relative to the "default" forward direction of 0, 1 ("fx" = 0 and "fy" = 1). For example, if a Piece's forward direction is set to 0, -1, all references to local coordinates will be rotated by 180 degrees. Setting them overrides their Team's forward direction.
