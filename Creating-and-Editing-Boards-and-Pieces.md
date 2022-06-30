@@ -90,5 +90,6 @@ Notes on Variables
 * All Board Instructions after the first block indicator do not acknowledge variable updates or initializations, but can still read them.
 * Variables are stored as floats or Strings depending on whether the interpreter can or cannot calculate a float value from the term being assigned to a variable.
 * Strings with spaces will always be stored as multiple strings separated by the spaces between them.
+* If a variable with a string value is referring to a file, the path will be relative to the board or piece's containing folder. The path can be made relative to the location of the game by prefixing it with "@".
 
 
