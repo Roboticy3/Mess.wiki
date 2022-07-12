@@ -166,14 +166,18 @@ Here is an example of the relocation block working with the mark block to allow 
 #Starting in the mark block
 #Instructions 8-11 are for castling
 
-#check to the right for two empty squares and a rook that hasnt moved
-?moves = 0 ?!1 0 ?3 0 moves = 0 2 0
-#check to the left for three empty squares and a rook that hasnt moved
-?moves = 0 ?!-1 0 ?!-3 0 ?-4 0 moves = 0 -2 0
+#Check to the right for two empty squares and a rook that hasn't moved
+?moves = 0 ?3 0 moves = 0 2 0
+#Check to the left for three empty squares and a rook that hasn't moved
+?moves = 0 ?!-3 0 ?-4 0 moves = 0 -2 0
 
 #Horizontal negative of the above
-?moves = 0 ?!-1 0 ?-3 0 moves = 0 -2 0
-?moves = 0 ?!1 0 ?!3 0 ?4 0 moves = 0 2 0
+?moves = 0 ?-3 0 moves = 0 -2 0
+?moves = 0 ?!3 0 ?4 0 moves = 0 2 0
+
+#The two squares closest to the King do not need to be checked because the board will run into pieces while trying to place this mark and fail.
+#Weak take type is not enforced here because I thought it would be funny if kings could take an enemy piece two squares away when castling. 
+#Fixing this would be as simple as adding "0 1" to each of the castling instructions.
 
 r #begin relocation block
 #Attach behaviors to relocate the appropriate rook for mark Instructions 9-12
