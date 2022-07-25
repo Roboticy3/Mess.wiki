@@ -43,7 +43,7 @@ Piece files have 4 blocks for different behaviors that are abstracted from the m
  - "c" : The create block, used for creating other pieces
  - "r" : The relocate block, used for additional movements other than the piece moving from its last position to the selected mark.
 
-Both boards and pieces have the same "opening" or "header" block where their name, model, and extra variables can be defined. This block has to go first. Otherwise, Piece blocks do not have to be in any particular order.
+Both boards and pieces have the same "opening" or "header" block where their name, model, and variables are defined. This block has to go first. Otherwise, Piece blocks do not have to be written in any particular order. They are processed in a particular order, however. When a piece moved using a particular mark from the mark block, the relocation block is calculated first, then the creation block, then the taking block.
 
 In [p_rook.txt](https://github.com/Roboticy3/Mess/blob/main/Instructions/pieces/default/p_rook.txt):
 ```
