@@ -16,6 +16,7 @@ Pieces have built-in variables whose values affect their behavior without being 
  - "fx" and "fy" : The x and y coordinates of the forward direction of the piece, updated automatically. Some coordinates in Piece behaviors are referenced as local space and are rotated by these directions relative to the "default" forward direction of 0, 1 ("fx" = 0 and "fy" = 1). For example, if a Piece's forward direction is set to 0, -1, all references to local coordinates will be rotated by 180 degrees. Setting them overrides their Team's forward direction.
  - "px" and "py" : The x and y coordinates of this Piece on the board, updated automatically. Setting them overrides the Board's placement of this Piece.
  - "angle" : The angle, in radians ofc, formed by the Piece's forward direction and the vector 0, 1. Set automatically by the Piece, please do not change this.
+ - "lx" and "ly" : The x and y coordinates of this Piece last turn, updated automatically. Defaults to 0 and 0, setting them will only affect their value until the piece moves again, much like px and py override a piece's placement.
  - "ff" : Set to 0 or 1 to indicate if this Piece is capable of friendly fire. Pieces with friendly fire can check friendly squares as if they were enemy squares, and can therefore do things like take friendly squares. Setting it overrides their Team's friendly fire setting.
  - "scale_mode", "rotate_mode" and "translate_mode" : Set to 0, 1, or 2 for default, alternate, or removed influence respectively of the Board over this piece's transforms. For example: if "scale_mode" is set to 2 but the board scales Pieces up, this Piece will remain the same size and appear relatively small. If "rotate_mode" is set to 2, the Piece ignores rotation based on its Board and the orientation of its square in 3d space. "translate_mode" works the same for position. The value 1 for these variables is reserved for if I add another way for the Board to affect a Piece's transforms.
  - "scale" : Multiplies the piece mesh's scale. 
@@ -186,3 +187,8 @@ r #begin relocation block
 -1 0 1 0 10
 2 0 -1 0 11
 ```
+
+Notes on relocation:
+ - Relocation does not effect a piece's move count, but does update lx and ly.
+ - Relocation from 0 0 to x y will move the piece from which this instruction originated, after the piece makes its regular move, so a piece with a mark 0 1 and a relocation 0 0 0 1 attached to that mark will move 1 forward, then another forward.
+ - Relocation theoretically allows for multiple relocations strung together, like above but with multiple relocations starting with 0 0 in a row, but this was not implemented because it is better emulated by a single relocation and a string of takes.
