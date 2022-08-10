@@ -17,6 +17,7 @@ Boards have built-in variables whose values effect their behavior without being 
 * "piece_scale" : The same as "scale", but for pieces.
 * "piece_opacity" : The same as "opacity", but for pieces.
 * "piece_collision" : The same as "collision", but for pieces.
+* "turn" : The turn of the board, the total amount of moves all teams have made in total.
 
 The variables prefixed by "piece_" can all be overriden or multiplied by the variables of individual pieces as described in the [Piece Syntax](https://github.com/Roboticy3/Mess/wiki/Piece-Syntax) page.
 
